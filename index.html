@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D 水面平台互動場景</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+  </head>
+
+  <body>
+    <!-- 開局角色自訂遮罩面板 -->
+    <div id="setupOverlay" class="overlay">
+      <div class="setup-card">
+        <h2>建立你的 3D Q版角色</h2>
+        <p class="subtitle">設定完成後點擊開始，左鍵點擊平台或橋面即可移動</p>
+
+        <div class="form-row">
+          <label for="nicknameInput">玩家暱稱</label>
+          <input id="nicknameInput" type="text" maxlength="14" placeholder="請輸入暱稱（預設：小旅人）" value="小旅人" />
+        </div>
+
+        <div class="form-row two-col">
+          <div class="color-box">
+            <label for="shirtColorInput">上衣顏色</label>
+            <input id="shirtColorInput" type="color" value="#ff7043" />
+          </div>
+
+          <div class="color-box">
+            <label for="hairColorInput">頭髮顏色</label>
+            <input id="hairColorInput" type="color" value="#3e2723" />
+          </div>
+        </div>
+
+        <div class="form-row checks">
+          <label class="check-item">
+            <input id="hatCheckbox" type="checkbox" checked />
+            <span>戴帽子</span>
+          </label>
+
+          <label class="check-item">
+            <input id="backpackCheckbox" type="checkbox" checked />
+            <span>背背包</span>
+          </label>
+
+          <label class="check-item">
+            <input id="petCheckbox" type="checkbox" checked />
+            <span>帶著寵物</span>
+          </label>
+        </div>
+
+        <button id="startGameBtn" type="button">開始探索場景</button>
+      </div>
+    </div>
+
+    <!-- 左上角 HUD：操作提示、打勾進度與重設角色按鈕 -->
+    <div id="hudPanel" class="hud hidden">
+      <div class="hud-top">
+        <div id="progressBar" class="progress-bar">
+          <span id="progressIcons" class="progress-icons"></span>
+          <span id="progressText" class="progress-text">徽章進度：0 / 5</span>
+        </div>
+        <button id="reopenSetupBtn" type="button">重新設定角色</button>
+      </div>
+      <div class="hud-text">左鍵點擊地面或徽章移動 ｜ 左鍵拖曳旋轉視角 ｜ 滾輪縮放</div>
+    </div>
+
+    <!-- 全部 5 題答對時顯示的完成訊息 -->
+    <div id="completeBanner" class="complete-banner hidden">
+      🎉 恭喜完成全部 5 個數學徽章考題！
+    </div>
+
+    <!-- 數學選擇題彈窗 -->
+    <div id="quizModal" class="quiz-modal hidden">
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <span id="quizBadgeLabel" class="quiz-badge">徽章 #1</span>
+          <button id="closeQuizBtn" class="close-btn" type="button" aria-label="關閉">✕</button>
+        </div>
+        <h3 id="quizQuestion">題目載入中...</h3>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div id="quizFeedback" class="quiz-feedback hidden"></div>
+      </div>
+    </div>
+
+    <!-- 玩家頭頂 2D 暱稱標籤 -->
+    <div id="playerTag" class="player-tag hidden">小旅人</div>
+
+    <script src="scene.js"></script>
+    <script src="sketch.js"></script>
+  </body>
+</html>

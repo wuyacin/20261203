@@ -1,0 +1,337 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+}
+
+canvas {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 開局角色自訂遮罩 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 42, 68, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.setup-card {
+  width: 340px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 18px;
+  padding: 24px 26px;
+  box-shadow: 0 18px 40px rgba(18, 45, 78, 0.25);
+  color: #1f334a;
+}
+
+.setup-card h2 {
+  margin: 0 0 6px 0;
+  font-size: 21px;
+  text-align: center;
+}
+
+.setup-card .subtitle {
+  margin: 0 0 18px 0;
+  font-size: 13px;
+  color: #5b728a;
+  text-align: center;
+}
+
+.form-row {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row.two-col {
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.color-box {
+  flex: 1;
+  background: #f2f7fc;
+  padding: 10px 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-row label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#nicknameInput {
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 2px solid #cfe0f2;
+  border-radius: 10px;
+  outline: none;
+  color: #1f334a;
+}
+
+#nicknameInput:focus {
+  border-color: #3b8ee6;
+}
+
+input[type="color"] {
+  width: 38px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.form-row.checks {
+  flex-direction: row;
+  justify-content: space-between;
+  background: #f2f7fc;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#startGameBtn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2d8cf0, #1c6ed0);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(45, 140, 240, 0.35);
+}
+
+#startGameBtn:hover {
+  filter: brightness(1.05);
+}
+
+/* 左上角 HUD */
+.hud {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 14px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(20, 45, 75, 0.16);
+  font-size: 13px;
+  color: #213852;
+  z-index: 10;
+}
+
+.hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.progress-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.slot-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2px solid #ff8c1a;
+  color: #ff8c1a;
+  background: #fff7ed;
+}
+
+.slot-dot.done {
+  background: #22a05a;
+  border-color: #22a05a;
+  color: #ffffff;
+}
+
+.progress-text {
+  font-weight: 700;
+  color: #1f334a;
+}
+
+.hud-text {
+  font-size: 12px;
+  color: #556b82;
+}
+
+#reopenSetupBtn {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1c6ed0;
+  background: #e6f1fc;
+  border: 1px solid #b8d7f7;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* 全部答對完成訊息 */
+.complete-banner {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  background: linear-gradient(135deg, #1ea95c, #158044);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(21, 128, 68, 0.32);
+  z-index: 15;
+}
+
+/* 數學選擇題彈窗 */
+.quiz-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 32, 52, 0.42);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+}
+
+.quiz-card {
+  width: 360px;
+  max-width: 90vw;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 20px 44px rgba(15, 32, 52, 0.28);
+  color: #1b2e44;
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.quiz-badge {
+  background: #fff0df;
+  color: #e06d00;
+  border: 1px solid #ffc78a;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  color: #6b8096;
+  cursor: pointer;
+}
+
+#quizQuestion {
+  margin: 0 0 14px 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.option-btn {
+  padding: 11px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f334a;
+  background: #f3f8fd;
+  border: 2px solid #cfe0f2;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.option-btn:hover {
+  background: #e4f0fc;
+  border-color: #4d9be8;
+  transform: translateY(-1px);
+}
+
+.quiz-feedback {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.quiz-feedback.wrong {
+  background: #ffe8e8;
+  color: #c92a2a;
+  border: 1px solid #ffa8a8;
+}
+
+.quiz-feedback.correct {
+  background: #e6fcf0;
+  color: #177e45;
+  border: 1px solid #8ce99a;
+}
+
+/* 玩家頭頂 2D 暱稱銘牌 */
+.player-tag {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  padding: 3px 10px;
+  background: rgba(24, 44, 68, 0.82);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 8;
+}
